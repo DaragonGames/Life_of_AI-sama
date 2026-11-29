@@ -6,7 +6,7 @@ public class DialougeManager : MonoBehaviour
 {
     void Start()
     {
-        ChatGPTConnector.GetApiKey();
+        //ChatGPTConnector.GetApiKey();
     }
 
     private int i = 0;

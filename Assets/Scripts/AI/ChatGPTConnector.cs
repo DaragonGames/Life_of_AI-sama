@@ -23,13 +23,25 @@ public static class ChatGPTConnector
     AIManager.TextResponse(response, internalRequest);
   }
 
-  public static void GetApiKey()
+  public static async void TestConnection()
   {
-    string path = Path.Combine(Application.persistentDataPath, "apiKey.txt");
-    if (File.Exists(path))
-    {
-      apiKey = File.ReadAllText(path);
-    }
+    string json = "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"system\",\"content\":\"This is a Connection Test. Respond with 200.\"}]}";
+    UnityWebRequest req = new UnityWebRequest("https://api.openai.com/v1/chat/completions", "POST");
+    byte[] body = Encoding.UTF8.GetBytes(json);
+    req.uploadHandler = new UploadHandlerRaw(body);
+    req.downloadHandler = new DownloadHandlerBuffer();
+    req.SetRequestHeader("Content-Type", "application/json");
+    req.SetRequestHeader("Authorization", "Bearer " + apiKey);
+
+    await req.SendWebRequest();
+    string response = ExtractMessage(req.downloadHandler.text);
+    AIManager.ConnectionTestResponse(response);
+  }
+
+  public static void SetApiKey(string key)
+  {
+    apiKey = key;
+    return;
   }
 
   public static void CreateKeyFile()

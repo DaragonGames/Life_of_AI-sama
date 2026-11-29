@@ -45,6 +45,7 @@ public class RunWhisper : MonoBehaviour
 
     public void Start()
     {
+        AIManager.whisperAPI = this;
         SetupWhiteSpaceShifts();
         GetTokens();
 

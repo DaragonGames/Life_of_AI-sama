@@ -7,9 +7,7 @@ public class AIManager : MonoBehaviour
 
     void Start()
     {
-        ChatGPTConnector.GetApiKey();
         OpenGPTConnector.SetPath();
-        whisperAPI = GameObject.Find("SpeechRecorder")?.GetComponent<RunWhisper>();
     }
 
     // Is triggered from Game Objects
@@ -44,9 +42,21 @@ public class AIManager : MonoBehaviour
         AITranscription?.Invoke(text);
     }
 
+    public static void TestConnection()
+    {
+        ChatGPTConnector.TestConnection();
+    }
+
+    public static void ConnectionTestResponse(string result)
+    {
+        Debug.Log("Connection Test Result: " + result);
+        ConnectionTestResult?.Invoke("Someone tell Stefan there is a Problem with my AI" != result);
+    }
+
     // Is Invoked for other Game Objects to Listen to
     public static event Action<string> AIDialogueResponse;
     public static event Action<string> AIInternalResponse;
     public static event Action<string> AITranscription;
+    public static event Action<bool> ConnectionTestResult;
 
 }

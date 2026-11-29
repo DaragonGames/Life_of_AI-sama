@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using System.Collections;
+using System.Text.RegularExpressions;
 
 public class DialogueManager : MonoBehaviour
 {
@@ -39,14 +40,21 @@ public class DialogueManager : MonoBehaviour
     }
 
     public void HandleUserInput(string input)
-    {
-        unprocessedInput = input;
+    {      
+        unprocessedInput = RemoveSpecialCharacters(input);
+        Debug.Log("User Input: " + unprocessedInput);
+
         if (CheckConversationLength() && smallTalkMode)
         {
             EndConversation();
             return;
         }
         CheckForExpectedResponse(input);
+    }
+
+    public static string RemoveSpecialCharacters(string str)
+    {
+        return Regex.Replace(str, "[^a-zA-Z0-9.!?,+'=()&*:$€%#<>öäü@_;-]+", " ", RegexOptions.Compiled);
     }
     
     private void CheckForExpectedResponse(string input)
